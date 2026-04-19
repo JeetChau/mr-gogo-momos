@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Go Go Momos — Pune's Finest Momo Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-light: #F9EBEA;
+    --orange: #E67E22;
+    --orange-light: #FEF9E7;
+    --cream: #FDF6EC;
+    --dark: #1A0A00;
+    --gray: #6B5B52;
+    --light-gray: #F5F0EB;
+    --white: #FFFFFF;
+    --steam: rgba(255,255,255,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(26, 10, 0, 0.96);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(192,57,43,0.3);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--white);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-dot { width: 10px; height: 10px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.7} }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--red); color: white; border: none; padding: 0.5rem 1.4rem;
+    border-radius: 50px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.3s;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .nav-cta:hover { background: var(--orange); transform: scale(1.05); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 68px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(192,57,43,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(230,126,34,0.15) 0%, transparent 50%),
+      linear-gradient(160deg, #1A0A00 0%, #2D1200 50%, #1A0A00 100%);
+  }
+  .steam-container { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; pointer-events: none; }
+  .steam-line {
+    position: absolute; bottom: 0; width: 2px;
+    background: linear-gradient(to top, transparent, rgba(255,255,255,0.06), transparent);
+    animation: rise 4s ease-in infinite;
+    border-radius: 50px;
+  }
+  .steam-line:nth-child(1) { left: 15%; height: 200px; animation-delay: 0s; animation-duration: 3.5s; }
+  .steam-line:nth-child(2) { left: 30%; height: 280px; animation-delay: 1.2s; animation-duration: 4.2s; }
+  .steam-line:nth-child(3) { left: 50%; height: 230px; animation-delay: 0.5s; animation-duration: 3.8s; }
+  .steam-line:nth-child(4) { left: 65%; height: 260px; animation-delay: 2s; animation-duration: 4.5s; }
+  .steam-line:nth-child(5) { left: 80%; height: 200px; animation-delay: 0.8s; animation-duration: 3.2s; }
+  @keyframes rise { 0%{transform:translateY(0) scaleX(1);opacity:0} 20%{opacity:1} 80%{opacity:0.5} 100%{transform:translateY(-100vh) scaleX(3);opacity:0} }
+
+  .hero-content { position: relative; text-align: center; padding: 2rem; max-width: 900px; }
+  .hero-tagline {
+    font-family: 'Caveat', cursive; font-size: 1.3rem; color: var(--orange);
+    letter-spacing: 0.1em; margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem); font-weight: 900;
+    color: var(--white); line-height: 1;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+  .hero-title span { color: var(--red); display: block; }
+  .hero-subtitle {
+    margin-top: 1.5rem; font-size: 1.1rem; color: rgba(255,255,255,0.6);
+    line-height: 1.7; max-width: 550px; margin-left: auto; margin-right: auto;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .hero-actions { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.45s both; }
+  .btn-primary {
+    background: var(--red); color: white; padding: 0.85rem 2.2rem;
+    border-radius: 50px; font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--orange); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(192,57,43,0.4); }
+  .btn-outline {
+    background: transparent; color: white; padding: 0.85rem 2.2rem;
+    border-radius: 50px; font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+  .hero-stats {
+    margin-top: 4rem; display: flex; gap: 3rem; justify-content: center;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--white); }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.15); }
+  @keyframes fadeUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--red); letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--dark); line-height: 1.2; margin-bottom: 1rem; }
+  .section-desc { font-size: 1.05rem; color: var(--gray); max-width: 600px; line-height: 1.7; }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--red);
+    padding: 3rem 2rem;
+    overflow: hidden;
+  }
+  .about-scroll { display: flex; gap: 4rem; animation: scrollAnim 20s linear infinite; white-space: nowrap; }
+  .about-item { color: rgba(255,255,255,0.9); font-size: 1rem; font-weight: 500; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .about-dot { width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50; flex-shrink: 0; }
+  @keyframes scrollAnim { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* MENU SECTION */
+  .menu-section { background: var(--white); }
+  .menu-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 2rem 0; }
+  .tab-btn {
+    padding: 0.5rem 1.5rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; border: 1.5px solid var(--light-gray); background: var(--light-gray);
+    color: var(--gray); transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+  .menu-card {
+    border-radius: 16px; overflow: hidden; background: var(--cream);
+    border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s;
+    display: none;
+  }
+  .menu-card.visible { display: block; animation: fadeUp 0.4s ease both; }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .card-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+  .card-img-bg { position: absolute; inset: 0; }
+  .card-emoji { position: relative; z-index: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2)); }
+  .card-body { padding: 1.2rem; }
+  .card-badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 50px; margin-bottom: 0.6rem;
+  }
+  .badge-veg { background: #E8F5E9; color: #2E7D32; }
+  .badge-nonveg { background: #FFEBEE; color: #C62828; }
+  .badge-special { background: #FFF3E0; color: #E65100; }
+  .card-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.3rem; }
+  .card-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.5; margin-bottom: 0.8rem; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .card-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--red); }
+  .card-tag { font-size: 0.75rem; color: var(--gray); background: var(--light-gray); padding: 3px 10px; border-radius: 50px; }
+
+  /* QUALITY */
+  .quality-section { background: var(--dark); }
+  .quality-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .quality-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 2rem; text-align: center; transition: all 0.3s;
+  }
+  .quality-card:hover { background: rgba(192,57,43,0.12); border-color: rgba(192,57,43,0.3); transform: translateY(-4px); }
+  .quality-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .quality-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .quality-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .quality-section .section-title { color: var(--white); }
+  .quality-section .section-desc { color: rgba(255,255,255,0.5); }
+  .quality-section .section-label { color: var(--orange); }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin: 2.5rem 0; }
+  .review-card {
+    background: var(--white); border-radius: 16px; padding: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.07); transition: all 0.3s;
+  }
+  .review-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.09); transform: translateY(-2px); }
+  .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 1rem; color: white; flex-shrink: 0;
+  }
+  .review-name { font-weight: 600; font-size: 0.95rem; color: var(--dark); }
+  .review-date { font-size: 0.78rem; color: var(--gray); margin-top: 1px; }
+  .stars { color: var(--orange); font-size: 0.85rem; margin-bottom: 0.7rem; }
+  .review-text { font-size: 0.9rem; color: var(--gray); line-height: 1.65; }
+  .review-tag { display: inline-block; margin-top: 0.8rem; font-size: 0.75rem; color: var(--red); background: var(--red-light); padding: 2px 10px; border-radius: 50px; font-weight: 500; }
+
+  /* ADD REVIEW FORM */
+  .add-review { background: var(--white); border-radius: 20px; padding: 2rem; border: 1px solid rgba(0,0,0,0.07); margin-top: 2rem; }
+  .add-review h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--dark); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--dark); margin-bottom: 0.4rem; letter-spacing: 0.02em; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem; border-radius: 10px;
+    border: 1.5px solid var(--light-gray); background: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--dark);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .star-select { display: flex; gap: 8px; margin-top: 0.4rem; }
+  .star-select span { font-size: 1.6rem; cursor: pointer; transition: transform 0.15s; color: #ccc; user-select: none; }
+  .star-select span:hover, .star-select span.lit { color: var(--orange); transform: scale(1.2); }
+  .form-submit {
+    background: var(--red); color: white; border: none; padding: 0.9rem 2.5rem;
+    border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.3s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--orange); transform: translateY(-2px); }
+  .form-success {
+    display: none; background: #E8F5E9; color: #2E7D32;
+    padding: 1rem 1.5rem; border-radius: 10px; margin-top: 1rem;
+    font-weight: 500; font-size: 0.95rem;
+  }
+
+  /* LOCATION */
+  .location-section { background: var(--white); }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
+  .location-info { }
+  .info-block { display: flex; gap: 1rem; margin-bottom: 1.8rem; align-items: flex-start; }
+  .info-icon { width: 44px; height: 44px; background: var(--red-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .info-text h4 { font-weight: 600; font-size: 0.95rem; color: var(--dark); margin-bottom: 0.2rem; }
+  .info-text p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+  .info-text a { color: var(--red); text-decoration: none; }
+  .info-text a:hover { text-decoration: underline; }
+  .map-frame {
+    border-radius: 16px; overflow: hidden; height: 380px; border: 1px solid rgba(0,0,0,0.07);
+  }
+  .map-frame iframe { width: 100%; height: 100%; border: none; }
+
+  /* INSTAGRAM CTA */
+  .insta-section {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 50%, var(--orange) 100%);
+    padding: 5rem 2rem; text-align: center;
+  }
+  .insta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; color: white; margin-bottom: 1rem; }
+  .insta-section p { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 2rem; }
+  .insta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: white; color: var(--red-dark); padding: 0.9rem 2.5rem;
+    border-radius: 50px; font-weight: 700; font-size: 1rem;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .insta-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 3rem 2rem; text-align: center; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: white; margin-bottom: 0.5rem; }
+  .footer-sub { color: rgba(255,255,255,0.35); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-copy { color: rgba(255,255,255,0.25); font-size: 0.8rem; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .location-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .stat-num { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Mr. Go Go Momos
+  </div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#quality">Quality</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">Leave a Review</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="steam-container">
+    <div class="steam-line"></div>
+    <div class="steam-line"></div>
+    <div class="steam-line"></div>
+    <div class="steam-line"></div>
+    <div class="steam-line"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tagline">🥟 Pune's Most Loved Street Food</div>
+    <h1 class="hero-title">
+      Mr. Go Go
+      <span>Momos</span>
+    </h1>
+    <p class="hero-subtitle">Handcrafted momos with soul. Steamed, fried, tandoori — every bite tells a story of spice, love, and Himalayan tradition, right here in Pune.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">🥟 Explore Menu</a>
+      <a href="#location" class="btn-outline">📍 Find Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Daily Orders</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Momo Varieties</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-scroll">
+    <div class="about-item"><span class="about-dot"></span>Fresh Dough Daily</div>
+    <div class="about-item"><span class="about-dot"></span>Authentic Himalayan Recipes</div>
+    <div class="about-item"><span class="about-dot"></span>No Preservatives</div>
+    <div class="about-item"><span class="about-dot"></span>Veg &amp; Non-Veg Options</div>
+    <div class="about-item"><span class="about-dot"></span>Secret Spice Blend</div>
+    <div class="about-item"><span class="about-dot"></span>Open 11 AM – 11 PM</div>
+    <div class="about-item"><span class="about-dot"></span>Free Home Delivery</div>
+    <div class="about-item"><span class="about-dot"></span>Fresh Dough Daily</div>
+    <div class="about-item"><span class="about-dot"></span>Authentic Himalayan Recipes</div>
+    <div class="about-item"><span class="about-dot"></span>No Preservatives</div>
+    <div class="about-item"><span class="about-dot"></span>Veg &amp; Non-Veg Options</div>
+    <div class="about-item"><span class="about-dot"></span>Secret Spice Blend</div>
+    <div class="about-item"><span class="about-dot"></span>Open 11 AM – 11 PM</div>
+    <div class="about-item"><span class="about-dot"></span>Free Home Delivery</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Our Specialities</div>
+      <h2 class="section-title">The Momo Menu</h2>
+      <p class="section-desc">From classic steamed to sizzling tandoori — choose your craving. All made fresh, every single order.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">All Items</button>
+      <button class="tab-btn" onclick="filterMenu('steamed', this)">Steamed</button>
+      <button class="tab-btn" onclick="filterMenu('fried', this)">Fried</button>
+      <button class="tab-btn" onclick="filterMenu('tandoori', this)">Tandoori</button>
+      <button class="tab-btn" onclick="filterMenu('special', this)">Chef Specials</button>
+      <button class="tab-btn" onclick="filterMenu('sides', this)">Sides & Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section class="quality-section" id="quality">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Quality in Every Fold</h2>
+      <p class="section-desc">We believe great momos start with great ingredients and an even greater process.</p>
+    </div>
+    <div class="quality-grid">
+      <div class="quality-card reveal">
+        <div class="quality-icon">🌾</div>
+        <div class="quality-title">Fresh Dough Daily</div>
+        <div class="quality-desc">Every batch of dough is prepared fresh each morning — no frozen shortcuts, ever.</div>
+      </div>
+      <div class="quality-card reveal">
+        <div class="quality-icon">🌶️</div>
+        <div class="quality-title">Secret Spice Blend</div>
+        <div class="quality-desc">Our house chutney and filling spices follow a closely guarded Himalayan family recipe.</div>
+      </div>
+      <div class="quality-card reveal">
+        <div class="quality-icon">🥬</div>
+        <div class="quality-title">Farm-Fresh Fillings</div>
+        <div class="quality-desc">Vegetables sourced fresh from local markets. No stale produce, no compromise on freshness.</div>
+      </div>
+      <div class="quality-card reveal">
+        <div class="quality-icon">👨‍🍳</div>
+        <div class="quality-title">Expert Momo Artists</div>
+        <div class="quality-desc">Our chefs are trained in traditional Tibetan folding techniques — each momo is crafted by hand.</div>
+      </div>
+      <div class="quality-card reveal">
+        <div class="quality-icon">🚫</div>
+        <div class="quality-title">No Preservatives</div>
+        <div class="quality-desc">100% natural ingredients. No MSG, no artificial colors, no hidden nasties.</div>
+      </div>
+      <div class="quality-card reveal">
+        <div class="quality-icon">⚡</div>
+        <div class="quality-title">Fast & Hot</div>
+        <div class="quality-desc">Served steaming hot within minutes of ordering. We never let a momo go cold.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What People Say</div>
+      <h2 class="section-title">Loved by Pune</h2>
+      <p class="section-desc">Don't take our word for it — hear from the real momo lovers who keep coming back.</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+    <!-- ADD REVIEW -->
+    <div class="add-review reveal">
+      <h3>Share Your Experience 🥟</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="rName" placeholder="e.g. Priya Sharma">
+        </div>
+        <div class="form-group">
+          <label>Favourite Item</label>
+          <select id="rItem">
+            <option value="Steamed Veg Momos">Steamed Veg Momos</option>
+            <option value="Chicken Tandoori Momos">Chicken Tandoori Momos</option>
+            <option value="Paneer Tikka Momos">Paneer Tikka Momos</option>
+            <option value="Chilli Garlic Momos">Chilli Garlic Momos</option>
+            <option value="Schezwan Fried Momos">Schezwan Fried Momos</option>
+            <option value="Chocolate Momos">Chocolate Momos</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="star-select" id="starSelect">
+          <span data-val="1">★</span>
+          <span data-val="2">★</span>
+          <span data-val="3">★</span>
+          <span data-val="4">★</span>
+          <span data-val="5">★</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Review</label>
+        <textarea id="rText" placeholder="Tell us what you loved (or how we can improve)..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitReview()">Post My Review 🚀</button>
+      <div class="form-success" id="formSuccess">🎉 Thank you! Your review has been added.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Come Visit Us</div>
+      <h2 class="section-title">Find Mr. Go Go Momos</h2>
+      <p class="section-desc">We're open every day — walk in, take away, or order online. We're easy to find and even easier to love.</p>
+    </div>
+    <div class="location-grid reveal">
+      <div class="location-info">
+        <div class="info-block">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h4>Address</h4>
+            <p>Mr. Go Go Momos, Pune, Maharashtra<br>Near local landmarks in the heart of the city</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <h4>Opening Hours</h4>
+            <p>Monday – Sunday: 11:00 AM – 11:00 PM<br><span style="color:var(--red);font-weight:600;">Open all 7 days!</span></p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">📱</div>
+          <div class="info-text">
+            <h4>Follow on Instagram</h4>
+            <p><a href="https://www.instagram.com/mr_go_go_momos" target="_blank">@mr_go_go_momos</a><br>Daily specials, offers & behind the scenes!</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🚗</div>
+          <div class="info-text">
+            <h4>Get Directions</h4>
+            <p><a href="https://maps.app.goo.gl/2awF2tfqy43RMKEK6" target="_blank">Open in Google Maps →</a></p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🛵</div>
+          <div class="info-text">
+            <h4>Order Online</h4>
+            <p>Available on Zomato & Swiggy<br>Free delivery within 3km radius</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.104628!2d73.9197!3d18.5796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c1b7b25d4e1b%3A0x1!2sMr.%20Go%20Go%20Momos%2C%20Pune!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM CTA -->
+<div class="insta-section reveal">
+  <h2>Follow Our Momo Journey 🥟</h2>
+  <p>Daily specials, new flavours, and happy customers — all on Instagram</p>
+  <a href="https://www.instagram.com/mr_go_go_momos" target="_blank" class="insta-btn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="20" height="20" rx="5" stroke="#C0392B" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4" stroke="#C0392B" stroke-width="2"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="#C0392B"/>
+    </svg>
+    @mr_go_go_momos
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mr. Go Go Momos</div>
+  <div class="footer-sub">Pune's Finest Momo Experience 🥟</div>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#quality">Quality</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#location">Location</a>
+    <a href="https://www.instagram.com/mr_go_go_momos" target="_blank">Instagram</a>
+    <a href="https://maps.app.goo.gl/2awF2tfqy43RMKEK6" target="_blank">Google Maps</a>
+  </div>
+  <div class="footer-copy">© 2025 Mr. Go Go Momos. Made with ❤️ in Pune.</div>
+</footer>
+
+<script>
+// MENU DATA
+const menuItems = [
+  { cat: 'steamed', name: 'Classic Veg Momos', desc: 'Cabbage, carrot & cottage cheese wrapped in soft dough. Served with fiery red chutney.', price: '₹80', tag: '6 pcs', emoji: '🥟', bg: '#E8F5E9', badge: 'veg' },
+  { cat: 'steamed', name: 'Chicken Steamed Momos', desc: 'Juicy minced chicken with ginger, garlic and secret spices — pure comfort in a dumpling.', price: '₹100', tag: '6 pcs', emoji: '🥟', bg: '#FFEBEE', badge: 'nonveg' },
+  { cat: 'steamed', name: 'Paneer Tikka Momos', desc: 'Smoky tikka-spiced paneer filling inside silky steamed wrappers. A vegetarian delight.', price: '₹110', tag: '6 pcs', emoji: '🥟', bg: '#FFF3E0', badge: 'special' },
+  { cat: 'steamed', name: 'Spinach & Corn Momos', desc: 'Healthy meets delicious — spinach, sweet corn and cheese in every bite.', price: '₹90', tag: '6 pcs', emoji: '🥟', bg: '#E8F5E9', badge: 'veg' },
+  { cat: 'fried', name: 'Crispy Fried Veg Momos', desc: 'Golden, crispy shells with a soft veggie filling inside. Addictively crunchy.', price: '₹90', tag: '6 pcs', emoji: '🍘', bg: '#FFF8E1', badge: 'veg' },
+  { cat: 'fried', name: 'Schezwan Fried Momos', desc: 'Pan-fried to perfection and tossed in our fiery Schezwan sauce. Not for the faint-hearted!', price: '₹110', tag: '6 pcs', emoji: '🍘', bg: '#FFEBEE', badge: 'special' },
+  { cat: 'fried', name: 'Chicken Chilli Garlic Momos', desc: 'Deep-fried chicken momos in a bold chilli garlic glaze. A bestseller every single day.', price: '₹120', tag: '6 pcs', emoji: '🍘', bg: '#FFEBEE', badge: 'nonveg' },
+  { cat: 'fried', name: 'Afghani Fried Momos', desc: 'Chicken momos coated in rich Afghani cream marinade, fried to a gorgeous golden.', price: '₹130', tag: '6 pcs', emoji: '🍘', bg: '#FFF3E0', badge: 'nonveg' },
+  { cat: 'tandoori', name: 'Tandoori Veg Momos', desc: 'Steamed then charred in our tandoor with a smoky yogurt marinade. Restaurant magic.', price: '₹120', tag: '6 pcs', emoji: '🔥', bg: '#FBE9E7', badge: 'veg' },
+  { cat: 'tandoori', name: 'Tandoori Chicken Momos', desc: 'Juicy chicken momos with an irresistible char from the tandoor and a red tikka glaze.', price: '₹140', tag: '6 pcs', emoji: '🔥', bg: '#FFEBEE', badge: 'nonveg' },
+  { cat: 'tandoori', name: 'Butter Tandoori Momos', desc: 'Smoky tandoori momos finished with a generous drizzle of herb butter. Pure indulgence.', price: '₹150', tag: '6 pcs', emoji: '🔥', bg: '#FFF3E0', badge: 'special' },
+  { cat: 'special', name: 'Sizzler Momos', desc: 'Momos on a sizzling iron plate with onions, capsicum and our chef\'s secret sauce. Theatrical and delicious.', price: '₹180', tag: 'Chef\'s Pick', emoji: '🫕', bg: '#FCE4EC', badge: 'special' },
+  { cat: 'special', name: 'Chocolate Momos', desc: 'A dessert revelation — warm momos filled with rich melted dark chocolate. Order one. Eat ten.', price: '₹100', tag: 'Must Try', emoji: '🍫', bg: '#F3E5F5', badge: 'veg' },
+  { cat: 'special', name: 'Moburger', desc: 'Our signature creation — a momo patty inside a soft bun with lettuce, cheese and special sauce.', price: '₹120', tag: 'Signature', emoji: '🍔', bg: '#FFF8E1', badge: 'special' },
+  { cat: 'sides', name: 'Red Chilli Chutney', desc: 'House-made Himalayan red chutney with tomato, garlic and roasted chillis. Goes with everything.', price: '₹20', tag: 'Extra', emoji: '🥫', bg: '#FFEBEE', badge: 'veg' },
+  { cat: 'sides', name: 'Momo Soup', desc: 'Warming clear broth with ginger, herbs and hand-torn momo pieces. Soul in a bowl.', price: '₹60', tag: 'Bowl', emoji: '🍲', bg: '#E3F2FD', badge: 'veg' },
+  { cat: 'sides', name: 'Mango Lassi', desc: 'Thick, sweet and creamy — the perfect cooling counterpart to our spicy momos.', price: '₹60', tag: 'Glass', emoji: '🥤', bg: '#FFF9C4', badge: 'veg' },
+];
+
+function renderMenu(filter) {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  menuItems.forEach((item, i) => {
+    const show = filter === 'all' || item.cat === filter;
+    const delay = (i % 6) * 0.07;
+    grid.innerHTML += `
+      <div class="menu-card ${show ? 'visible' : ''}" style="animation-delay:${delay}s">
+        <div class="card-img" style="background:${item.bg}">
+          <div class="card-img-bg" style="background:${item.bg}"></div>
+          <span class="card-emoji" style="font-size:4rem">${item.emoji}</span>
+        </div>
+        <div class="card-body">
+          <span class="card-badge badge-${item.badge}">${item.badge === 'veg' ? '● Veg' : item.badge === 'nonveg' ? '● Non-Veg' : '★ Special'}</span>
+          <div class="card-name">${item.name}</div>
+          <div class="card-desc">${item.desc}</div>
+          <div class="card-footer">
+            <span class="card-price">${item.price}</span>
+            <span class="card-tag">${item.tag}</span>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.menu-card');
+  cards.forEach(c => {
+    const isMatch = cat === 'all' || c.querySelector('.card-badge').parentElement.previousSibling;
+  });
+  // Re-render
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  menuItems.forEach((item, i) => {
+    const show = cat === 'all' || item.cat === cat;
+    if (!show) return;
+    const delay = i * 0.06;
+    grid.innerHTML += `
+      <div class="menu-card visible" style="animation-delay:${delay}s">
+        <div class="card-img" style="background:${item.bg}">
+          <span class="card-emoji" style="font-size:4rem">${item.emoji}</span>
+        </div>
+        <div class="card-body">
+          <span class="card-badge badge-${item.badge}">${item.badge === 'veg' ? '● Veg' : item.badge === 'nonveg' ? '● Non-Veg' : '★ Special'}</span>
+          <div class="card-name">${item.name}</div>
+          <div class="card-desc">${item.desc}</div>
+          <div class="card-footer">
+            <span class="card-price">${item.price}</span>
+            <span class="card-tag">${item.tag}</span>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+// REVIEWS DATA
+const avatarColors = ['#C0392B','#E67E22','#16A085','#8E44AD','#2980B9','#27AE60','#D35400','#C0392B'];
+const seedReviews = [
+  { name: 'Priya Sharma', item: 'Chicken Tandoori Momos', stars: 5, text: 'Absolutely the best momos in Pune! The tandoori ones are smoky, juicy and the chutney is to die for. Been coming here every weekend for 6 months now.', tag: 'Regular Customer' },
+  { name: 'Rahul Mehta', item: 'Sizzler Momos', stars: 5, text: 'The sizzler plate is a full experience — great for photos and even better to eat. Super affordable for the quality. My whole office gang loves this place!', tag: 'Office Favourite' },
+  { name: 'Aanya Joshi', item: 'Chocolate Momos', stars: 5, text: 'Chocolate momos?? I was skeptical but omg they are INCREDIBLE. The melted chocolate inside warm dough is something else. Dessert game changed forever.', tag: 'Must Try' },
+  { name: 'Vikram Nair', item: 'Schezwan Fried Momos', stars: 4, text: 'Schezwan momos are spicy, crispy and absolutely delightful. The sauce is authentic and the portions are generous. Highly recommend!', tag: 'Spice Lover' },
+  { name: 'Sneha Kulkarni', item: 'Paneer Tikka Momos', stars: 5, text: 'As a vegetarian, I am SO happy this place exists. The paneer tikka momos are restaurant quality at street food prices. Came back 3 times this week.', tag: 'Vegetarian Pick' },
+  { name: 'Arjun Patil', item: 'Moburger', stars: 4, text: 'The Moburger is such a creative concept — juicy momo filling in a burger bun. Unique, tasty and filling. Great value for money in Pune.', tag: 'Unique Find' },
+];
+
+let allReviews = [...seedReviews];
+let selectedStars = 0;
+
+function renderReviews() {
+  const grid = document.getElementById('reviewsGrid');
+  grid.innerHTML = allReviews.map((r, i) => `
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar" style="background:${avatarColors[i % avatarColors.length]}">${r.name.split(' ').map(n=>n[0]).join('')}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-date">${r.date || 'Verified Customer'}</div>
+        </div>
+      </div>
+      <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="review-text">"${r.text}"</div>
+      <span class="review-tag">${r.item}</span>
+    </div>`).join('');
+}
+
+// Stars
+document.getElementById('starSelect').addEventListener('click', e => {
+  if(e.target.dataset.val) {
+    selectedStars = parseInt(e.target.dataset.val);
+    document.querySelectorAll('#starSelect span').forEach((s,i) => {
+      s.classList.toggle('lit', i < selectedStars);
+    });
+  }
+});
+
+function submitReview() {
+  const name = document.getElementById('rName').value.trim();
+  const item = document.getElementById('rItem').value;
+  const text = document.getElementById('rText').value.trim();
+  if (!name || !text || !selectedStars) {
+    alert('Please fill in your name, review, and select a star rating!');
+    return;
+  }
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+  allReviews.unshift({ name, item, stars: selectedStars, text, date: dateStr });
+  renderReviews();
+  document.getElementById('rName').value = '';
+  document.getElementById('rText').value = '';
+  selectedStars = 0;
+  document.querySelectorAll('#starSelect span').forEach(s => s.classList.remove('lit'));
+  const success = document.getElementById('formSuccess');
+  success.style.display = 'block';
+  setTimeout(() => success.style.display = 'none', 4000);
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// INIT
+renderMenu('all');
+renderReviews();
+
+// Nav active on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 50 ? 'rgba(26,10,0,0.98)' : 'rgba(26,10,0,0.96)';
+});
+</script>
+</body>
+</html>
